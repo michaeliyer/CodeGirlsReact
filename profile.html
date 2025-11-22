@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mechanic Profile</title>
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <button class="back-button" onclick="history.back()">← Back</button>
+        <h1 class="title" id="formTitle">Edit Mechanic Profile</h1>
+        <p class="subtitle" id="formSubtitle">
+          Update your professional and business information.
+        </p>
+      </div>
+
+      <div
+        id="loadingContainer"
+        class="loading-container"
+        style="display: none"
+      >
+        <p class="loading-text">Loading profile...</p>
+      </div>
+
+      <div class="content" id="content">
+        <!-- Basic Information Section -->
+        <div class="section">
+          <h2 class="section-title">
+            <span class="section-icon">👤</span>
+            Basic Information
+          </h2>
+
+          <div class="input-group">
+            <label class="label">First Name *</label>
+            <input
+              type="text"
+              class="input"
+              id="firstName"
+              placeholder="Enter your first name"
+            />
+            <span class="error-text" id="firstNameError"></span>
+          </div>
+
+          <div class="input-group">
+            <label class="label">Last Name *</label>
+            <input
+              type="text"
+              class="input"
+              id="lastName"
+              placeholder="Enter your last name"
+            />
+            <span class="error-text" id="lastNameError"></span>
+          </div>
+
+          <div class="input-group">
+            <label class="label">Username *</label>
+            <input
+              type="text"
+              class="input input-disabled"
+              id="username"
+              disabled
+            />
+          </div>
+
+          <div class="input-group">
+            <label class="label">Email *</label>
+            <input
+              type="email"
+              class="input input-disabled"
+              id="email"
+              disabled
+            />
+          </div>
+
+          <!-- Expandable Phone Section -->
+          <div class="expandable-section">
+            <button
+              class="expandable-header"
+              onclick="toggleExpandable('phoneSection')"
+            >
+              <span class="expandable-icon">📞</span>
+              <span class="expandable-title">Phone Number</span>
+              <span class="expandable-arrow" id="phoneSectionArrow">▶</span>
+            </button>
+            <div class="expandable-content" id="phoneSection">
+              <div class="input-group">
+                <label class="label">Phone Number</label>
+                <input
+                  type="tel"
+                  class="input"
+                  id="phoneNumber"
+                  placeholder="(555) 123-4567"
+                />
+                <small class="help-text"
+                  >Customers will use this to contact you directly</small
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Experience Section -->
+          <div class="expandable-section">
+            <button
+              class="expandable-header"
+              onclick="toggleExpandable('experienceSection')"
+            >
+              <span class="expandable-icon">⭐</span>
+              <span class="expandable-title">Years of Experience</span>
+              <span class="expandable-arrow" id="experienceSectionArrow"
+                >▶</span
+              >
+            </button>
+            <div class="expandable-content" id="experienceSection">
+              <div class="input-group">
+                <label class="label">Years of Experience</label>
+                <input
+                  type="number"
+                  class="input"
+                  id="experience"
+                  placeholder="0"
+                  min="0"
+                  max="50"
+                />
+                <small class="help-text"
+                  >Number of years you've been working as a mechanic</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Section - Critical for Booking -->
+        <div class="section location-section">
+          <h2 class="section-title">
+            <span class="section-icon">📍</span>
+            Service Location
+            <span class="required-badge">Required for Bookings</span>
+          </h2>
+          <p class="section-description">
+            Set your service location so customers can find mechanics nearby
+          </p>
+
+          <button
+            class="expandable-header primary-expandable"
+            onclick="toggleExpandable('locationSection')"
+            aria-label="Expand location details form"
+            type="button"
+          >
+            <span class="expandable-icon">🗺️</span>
+            <span class="expandable-title">Click to Add Location Details</span>
+            <span class="expandable-subtitle"
+              >Required for customers to find you</span
+            >
+            <span class="expandable-arrow" id="locationSectionArrow">▶</span>
+          </button>
+
+          <div class="expandable-content" id="locationSection">
+            <div class="input-group">
+              <label class="label">Service Address *</label>
+              <input
+                type="text"
+                class="input"
+                id="address"
+                placeholder="123 Main St, City, State ZIP"
+              />
+              <button
+                type="button"
+                class="geo-button"
+                onclick="getCurrentLocation()"
+              >
+                <span>📍</span> Use Current Location
+              </button>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group input-half">
+                <label class="label">Latitude</label>
+                <input
+                  type="number"
+                  class="input"
+                  id="latitude"
+                  placeholder="40.7128"
+                  step="any"
+                  min="-90"
+                  max="90"
+                />
+              </div>
+              <div class="input-group input-half">
+                <label class="label">Longitude</label>
+                <input
+                  type="number"
+                  class="input"
+                  id="longitude"
+                  placeholder="-74.0060"
+                  step="any"
+                  min="-180"
+                  max="180"
+                />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="label">Service Radius (miles) *</label>
+              <input
+                type="number"
+                class="input"
+                id="serviceRadius"
+                placeholder="25"
+                min="0"
+                step="1"
+                value="25"
+              />
+              <small class="help-text"
+                >Maximum distance you're willing to travel for service
+                calls</small
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Information Section -->
+        <div class="section">
+          <h2 class="section-title">
+            <span class="section-icon">🔧</span>
+            Professional Information
+          </h2>
+
+          <div class="input-group">
+            <label class="label">Specialization *</label>
+            <div class="checkbox-container" id="specializationContainer">
+              <label class="checkbox-option">
+                <input
+                  type="checkbox"
+                  name="specialization"
+                  value="Engine Repair"
+                />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Engine Repair</span>
+              </label>
+              <label class="checkbox-option">
+                <input
+                  type="checkbox"
+                  name="specialization"
+                  value="Brake Systems"
+                />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Brake Systems</span>
+              </label>
+              <label class="checkbox-option">
+                <input
+                  type="checkbox"
+                  name="specialization"
+                  value="Electrical"
+                />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Electrical</span>
+              </label>
+              <label class="checkbox-option">
+                <input
+                  type="checkbox"
+                  name="specialization"
+                  value="AC/Heating"
+                />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">AC/Heating</span>
+              </label>
+              <label class="checkbox-option">
+                <input
+                  type="checkbox"
+                  name="specialization"
+                  value="Suspension"
+                />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Suspension</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="specialization" value="Exhaust" />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Exhaust</span>
+              </label>
+              <label class="checkbox-option">
+                <input
+                  type="checkbox"
+                  name="specialization"
+                  value="Diagnostics"
+                />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Diagnostics</span>
+              </label>
+              <label class="checkbox-option">
+                <input
+                  type="checkbox"
+                  name="specialization"
+                  value="General Maintenance"
+                />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">General Maintenance</span>
+              </label>
+            </div>
+            <span class="error-text" id="specializationError"></span>
+          </div>
+
+          <div class="input-group">
+            <label class="label">Bio</label>
+            <textarea
+              class="text-area"
+              id="bio"
+              placeholder="Tell customers about your experience and expertise..."
+              rows="4"
+            ></textarea>
+            <small class="help-text">Max 500 characters</small>
+            <span class="error-text" id="bioError"></span>
+          </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="section">
+          <h2 class="section-title">
+            <span class="section-icon">💰</span>
+            Pricing Information
+          </h2>
+
+          <div class="input-row">
+            <div class="input-group input-half">
+              <label class="label">Hourly Rate ($)</label>
+              <div class="input-with-icon">
+                <span class="input-icon">$</span>
+                <input
+                  type="number"
+                  class="input"
+                  id="hourlyRate"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0"
+                />
+              </div>
+            </div>
+            <div class="input-group input-half">
+              <label class="label">Minimum Charge ($)</label>
+              <div class="input-with-icon">
+                <span class="input-icon">$</span>
+                <input
+                  type="number"
+                  class="input"
+                  id="minimumCharge"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="label">Travel Fee ($)</label>
+            <div class="input-with-icon">
+              <span class="input-icon">$</span>
+              <input
+                type="number"
+                class="input"
+                id="travelFee"
+                placeholder="0.00"
+                step="0.01"
+                min="0"
+              />
+            </div>
+            <small class="help-text"
+              >Additional fee for travel outside your base location</small
+            >
+          </div>
+
+          <div class="input-group">
+            <div class="switch-container">
+              <label class="label">Accepts Insurance</label>
+              <label class="switch">
+                <input type="checkbox" id="acceptsInsurance" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Information Section -->
+        <div class="section">
+          <h2 class="section-title">
+            <span class="section-icon">🏢</span>
+            Business Information
+          </h2>
+
+          <button
+            class="expandable-header"
+            onclick="toggleExpandable('businessSection')"
+          >
+            <span class="expandable-icon">📋</span>
+            <span class="expandable-title">Business Details</span>
+            <span class="expandable-arrow" id="businessSectionArrow">▶</span>
+          </button>
+
+          <div class="expandable-content" id="businessSection">
+            <div class="input-group">
+              <label class="label">Business Name</label>
+              <input
+                type="text"
+                class="input"
+                id="businessName"
+                placeholder="ABC Auto Repair"
+              />
+            </div>
+
+            <div class="input-group">
+              <label class="label">Business License Number</label>
+              <input
+                type="text"
+                class="input"
+                id="businessLicense"
+                placeholder="Enter license number"
+              />
+            </div>
+
+            <div class="input-group">
+              <label class="label">Insurance Provider</label>
+              <input
+                type="text"
+                class="input"
+                id="insuranceProvider"
+                placeholder="Insurance Company Name"
+              />
+            </div>
+
+            <div class="input-group">
+              <label class="label">Insurance Policy Number</label>
+              <input
+                type="text"
+                class="input"
+                id="insurancePolicyNumber"
+                placeholder="Policy number"
+              />
+            </div>
+
+            <div class="input-group">
+              <label class="label">Insurance Expiry Date</label>
+              <input type="date" class="input" id="insuranceExpiry" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Availability Section -->
+        <div class="section">
+          <h2 class="section-title">
+            <span class="section-icon">🕐</span>
+            Working Hours & Availability
+          </h2>
+
+          <button
+            class="expandable-header"
+            onclick="toggleExpandable('availabilitySection')"
+          >
+            <span class="expandable-icon">📅</span>
+            <span class="expandable-title">Set Your Availability</span>
+            <span class="expandable-arrow" id="availabilitySectionArrow"
+              >▶</span
+            >
+          </button>
+
+          <div class="expandable-content" id="availabilitySection">
+            <div class="input-group">
+              <div class="switch-container">
+                <label class="label">Currently Available</label>
+                <label class="switch">
+                  <input type="checkbox" id="isAvailable" checked />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="hours-grid">
+              <div class="day-schedule">
+                <label class="day-checkbox">
+                  <input
+                    type="checkbox"
+                    name="workingDay"
+                    value="monday"
+                    checked
+                  />
+                  <span>Monday</span>
+                </label>
+                <div class="time-inputs">
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="mondayStart"
+                    value="09:00"
+                  />
+                  <span class="time-separator">to</span>
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="mondayEnd"
+                    value="17:00"
+                  />
+                </div>
+              </div>
+              <div class="day-schedule">
+                <label class="day-checkbox">
+                  <input
+                    type="checkbox"
+                    name="workingDay"
+                    value="tuesday"
+                    checked
+                  />
+                  <span>Tuesday</span>
+                </label>
+                <div class="time-inputs">
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="tuesdayStart"
+                    value="09:00"
+                  />
+                  <span class="time-separator">to</span>
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="tuesdayEnd"
+                    value="17:00"
+                  />
+                </div>
+              </div>
+              <div class="day-schedule">
+                <label class="day-checkbox">
+                  <input
+                    type="checkbox"
+                    name="workingDay"
+                    value="wednesday"
+                    checked
+                  />
+                  <span>Wednesday</span>
+                </label>
+                <div class="time-inputs">
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="wednesdayStart"
+                    value="09:00"
+                  />
+                  <span class="time-separator">to</span>
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="wednesdayEnd"
+                    value="17:00"
+                  />
+                </div>
+              </div>
+              <div class="day-schedule">
+                <label class="day-checkbox">
+                  <input
+                    type="checkbox"
+                    name="workingDay"
+                    value="thursday"
+                    checked
+                  />
+                  <span>Thursday</span>
+                </label>
+                <div class="time-inputs">
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="thursdayStart"
+                    value="09:00"
+                  />
+                  <span class="time-separator">to</span>
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="thursdayEnd"
+                    value="17:00"
+                  />
+                </div>
+              </div>
+              <div class="day-schedule">
+                <label class="day-checkbox">
+                  <input
+                    type="checkbox"
+                    name="workingDay"
+                    value="friday"
+                    checked
+                  />
+                  <span>Friday</span>
+                </label>
+                <div class="time-inputs">
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="fridayStart"
+                    value="09:00"
+                  />
+                  <span class="time-separator">to</span>
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="fridayEnd"
+                    value="17:00"
+                  />
+                </div>
+              </div>
+              <div class="day-schedule">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workingDay" value="saturday" />
+                  <span>Saturday</span>
+                </label>
+                <div class="time-inputs">
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="saturdayStart"
+                    value="09:00"
+                    disabled
+                  />
+                  <span class="time-separator">to</span>
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="saturdayEnd"
+                    value="17:00"
+                    disabled
+                  />
+                </div>
+              </div>
+              <div class="day-schedule">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workingDay" value="sunday" />
+                  <span>Sunday</span>
+                </label>
+                <div class="time-inputs">
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="sundayStart"
+                    value="09:00"
+                    disabled
+                  />
+                  <span class="time-separator">to</span>
+                  <input
+                    type="time"
+                    class="input input-small"
+                    id="sundayEnd"
+                    value="17:00"
+                    disabled
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="save-button" id="saveButton" onclick="handleSubmit()">
+          <span id="saveButtonText">Update Profile</span>
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

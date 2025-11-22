@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "CodeGirls React",
+    "slug": "codegirlsreact",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.codegirlsreact.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "We need access to your camera to take profile photos",
+        "NSPhotoLibraryUsageDescription": "We need access to your photo library to select profile photos",
+        "NSLocationWhenInUseUsageDescription": "We need your location to set your service area",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "We need your location to set your service area"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.codegirlsreact.app",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you share them."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow CodeGirls React to use your location to set your service area."
+        }
+      ]
+    ]
+  }
+}
+
+
